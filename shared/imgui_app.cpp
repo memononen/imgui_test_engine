@@ -433,6 +433,14 @@ static bool ImGuiApp_ImplWin32DX11_NewFrame(ImGuiApp* app_opaque)
     return true;
 }
 
+
+static uint64_t TimeGetInMicroseconds()
+{
+    using namespace std;
+    chrono::microseconds ms = chrono::duration_cast<chrono::microseconds>(chrono::high_resolution_clock::now().time_since_epoch());
+    return (uint64_t)ms.count();
+}
+
 static void ImGuiApp_ImplWin32DX11_Render(ImGuiApp* app_opaque)
 {
     ImGuiApp_ImplWin32DX11* app = (ImGuiApp_ImplWin32DX11*)app_opaque;
@@ -447,16 +455,24 @@ static void ImGuiApp_ImplWin32DX11_Render(ImGuiApp* app_opaque)
     }
 #endif
 
+
     // Render main viewport
     app->pd3dDeviceContext->OMSetRenderTargets(1, &app->mainRenderTargetView, NULL);
     app->pd3dDeviceContext->ClearRenderTargetView(app->mainRenderTargetView, (float*)&app->ClearColor);
+
     ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+
+    uint64_t t0 = TimeGetInMicroseconds();
 
     // Present
     if (app->Vsync)
         app->pSwapChain->Present(1, 0);
     else
         app->pSwapChain->Present(0, 0);
+
+    uint64_t t1 = TimeGetInMicroseconds();
+
+    app->PresentTime = (float)((t1 - t0) / 1000000.0);
 }
 
 static bool ImGuiApp_ImplWin32DX11_CaptureFramebuffer(ImGuiApp* app_opaque, ImGuiViewport* viewport, int x, int y, int w, int h, unsigned int* pixels_rgba, void* user_data)

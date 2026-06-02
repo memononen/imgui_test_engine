@@ -645,7 +645,7 @@ int main(int argc, char** argv)
         app_window->Render(app_window);
 
         // Post-swap handler is REQUIRED in order to support screen capture
-        ImGuiTestEngine_PostSwap(engine);
+        ImGuiTestEngine_PostSwap(engine, app_window->PresentTime);
     }
 
     ImGuiTestEngine_Stop(engine);

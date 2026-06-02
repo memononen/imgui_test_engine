@@ -4483,7 +4483,8 @@ void    ImGuiTestContext::PerfCalcRef()
     for (int n = 0; n < PerfIterations && !Abort; n++)
     {
         Yield();
-        delta_times.AddSample(UiContext->IO.DeltaTime);
+        double dt = UiContext->IO.DeltaTime - Engine->LastPresentTime;
+        delta_times.AddSample(dt);
     }
 
     PerfRefDt = delta_times.GetAverage();
@@ -4507,7 +4508,8 @@ void    ImGuiTestContext::PerfCapture(const char* category, const char* test_nam
     for (int n = 0; n < PerfIterations && !Abort; n++)
     {
         Yield();
-        delta_times.AddSample(UiContext->IO.DeltaTime);
+        double dt = UiContext->IO.DeltaTime - Engine->LastPresentTime;
+        delta_times.AddSample(dt);
     }
     if (Abort)
         return;

@@ -30,6 +30,7 @@ struct ImGuiApp
     bool    MockViewports = false;                      // [In]  InitBackends()
     float   DpiScale = 1.0f;                            // [Out] InitCreateWindow() / NewFrame()
     bool    Vsync = true;                               // [Out] Render()
+    float   PresentTime = 0.f;                          // [Out] Render() Time spent in Present() in seconds.
 
     bool    (*InitCreateWindow)(ImGuiApp* app, const char* window_title, ImVec2 window_size) = nullptr;
     void    (*InitBackends)(ImGuiApp* app) = nullptr;

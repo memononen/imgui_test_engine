@@ -162,6 +162,7 @@ struct ImGuiTestEngine
     ImU64                       BatchEndTime = 0;
     int                         FrameCount = 0;
     float                       OverrideDeltaTime = -1.0f;      // Inject custom delta time into imgui context to simulate clock passing faster than wall clock time.
+    float                       LastPresentTime = 0.f;
     ImVector<ImGuiTest*>        TestsAll;
     ImVector<ImGuiTestRunTask>  TestsQueue;
     ImGuiTestContext*           TestContext = nullptr;          // Running test context

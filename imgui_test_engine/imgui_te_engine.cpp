@@ -390,9 +390,10 @@ void    ImGuiTestEngine_RebootUiContext(ImGuiTestEngine* engine)
     ImGuiTestEngine_Start(engine, ctx);
 }
 
-void    ImGuiTestEngine_PostSwap(ImGuiTestEngine* engine)
+void    ImGuiTestEngine_PostSwap(ImGuiTestEngine* engine, float last_present_time)
 {
     engine->PostSwapCalled = true;
+    engine->LastPresentTime = last_present_time;
 
     if (engine->IO.ConfigFixedDeltaTime != 0.0f)
         ImGuiTestEngine_SetDeltaTime(engine, engine->IO.ConfigFixedDeltaTime);
